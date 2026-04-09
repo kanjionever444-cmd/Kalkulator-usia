@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Age Calculator · Hitung Umur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0f1e, #0a1a2a);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 28px;
+            padding: 32px;
+            max-width: 450px;
+            width: 100%;
+            border: 1px solid #00ff88;
+            text-align: center;
+        }
+        h1 {
+            color: #00ff88;
+            margin-bottom: 8px;
+        }
+        .sub {
+            color: #aaa;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #0a0a1a;
+            border: 1px solid #2c3e3e;
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #00ff88;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .result {
+            background: #0a0a1a;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #00ff88;
+        }
+        .age-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #00ff88;
+        }
+        .age-label {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        .detail {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #ddd;
+        }
+        footer {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>📅 AGE CALCULATOR</h1>
+    <div class="sub">Hitung umur kamu sekarang</div>
+
+    <input type="date" id="birthDate" value="2000-01-01">
+    <button id="calculateBtn">🔍 Hitung Umur</button>
+
+    <div class="result" id="result">
+        <div class="age-number" id="ageYears">0</div>
+        <div class="age-label">tahun</div>
+        <div class="detail" id="ageDetail"></div>
+    </div>
+    <footer>Masukkan tanggal lahir untuk mengetahui umur kamu saat ini</footer>
+</div>
+
+<script>
+    function calculateAge() {
+        const birthDate = new Date(document.getElementById('birthDate').value);
+        const today = new Date();
+        
+        if (isNaN(birthDate.getTime())) {
+            alert('Masukkan tanggal lahir yang valid!');
+            return;
+        }
+        
+        let years = today.getFullYear() - birthDate.getFullYear();
+        let months = today.getMonth() - birthDate.getMonth();
+        let days = today.getDate() - birthDate.getDate();
+        
+        if (days < 0) {
+            months--;
+            days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        }
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+        
+        const totalDays = Math.floor((today - birthDate) / (1000 * 60 * 60 * 24));
+        const totalWeeks = Math.floor(totalDays / 7);
+        
+        document.getElementById('ageYears').innerHTML = years;
+        document.getElementById('ageDetail').innerHTML = `
+            📅 ${years} tahun, ${months} bulan, ${days} hari<br>
+            📆 ${totalWeeks} minggu<br>
+            ⏰ ${totalDays} hari
+        `;
+    }
+    
+    document.getElementById('calculateBtn').onclick = calculateAge;
+    calculateAge();
+</script>
+</body>
+</html>
